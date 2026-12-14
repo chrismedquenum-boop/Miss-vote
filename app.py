@@ -135,6 +135,7 @@ def admin():
         html += f"<tr><td>{nom}</td><td><b>{votes}</b></td><td>{votes * 115} F</td></tr>"
     html += "</table><p style='text-align:center'><a href='/'>Retour au site</a></p>"
     return html
+    
 import os
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
