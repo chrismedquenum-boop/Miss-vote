@@ -110,7 +110,7 @@ def voter(candidate_id):
     conn.close()
     contenu = f"<h2>{msg}</h2><a class='btn' href='/'>Retour voir le classement</a>"
     return render_template_string(HTML_BASE.replace("{{ contenu }}", contenu))
-MOT_DE_PASSE_ADMIN = "chrismed123"
+MOT_DE_PASSE_ADMIN = "@Chrips40"
 @app.route('/admin')
 def admin():
     mot = request.args.get('mot', '')
