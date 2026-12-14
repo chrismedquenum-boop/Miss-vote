@@ -110,7 +110,32 @@ def voter(candidate_id):
     conn.close()
     contenu = f"<h2>{msg}</h2><a class='btn' href='/'>Retour voir le classement</a>"
     return render_template_string(HTML_BASE.replace("{{ contenu }}", contenu))
+MOT_DE_PASSE_ADMIN = "chrismed123"
 
+@app.route('/admin')
+def admin():
+    mot = request.args.get('mot', '')
+    if mot != MOT_DE_PASSE_ADMIN:
+        return """
+        <h2 style="text-align:center">Page Admin - Reserve a QUENUM Chrismed</h2>
+        <form style="text-align:center" method="GET">
+            <input type="password" name="mot" placeholder="Mot de passe" style="padding:10px;border-radius:8px">
+            <button style="padding:10px;background:#d63384;color:white;border:none;border-radius:8px">Entrer</button>
+        </form>
+        """
+    conn = sqlite3.connect('votes.db')
+    c = conn.cursor()
+    c.execute("SELECT id, nom, votes FROM candidates ORDER BY votes DESC")
+    lignes = c.fetchall()
+    conn.close()
+    total = sum([l[2] for l in lignes])
+    html = f"<h1 style='text-align:center'>Resultats - Total : {total} votes</h1>"
+    html += f"<p style='text-align:center'>Total argent : {total * 115} FCFA</p>"
+    html += "<table border=1 style='margin:auto;width:80%;text-align:center;font-size:18px'><tr><th>Candidate</th><th>Votes</th><th>Argent</th></tr>"
+    for id_, nom, votes in lignes:
+        html += f"<tr><td>{nom}</td><td><b>{votes}</b></td><td>{votes * 115} F</td></tr>"
+    html += "</table><p style='text-align:center'><a href='/'>Retour au site</a></p>"
+    return html
 import os
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
